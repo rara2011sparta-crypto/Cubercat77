@@ -437,10 +437,25 @@ function copyRef(){if(navigator.clipboard)navigator.clipboard.writeText(getRefLi
 
 var uCfg=JSON.parse(localStorage.getItem('cc_ucfg')||'{"des":"v2","arr":0,"m":[1.5,2,5],"p":[30,50,75]}'),uFast=false;
 var arrCols=['#f97316','#ef4444','#fde047','#22c55e','#38bdf8'],W_CIRC=2*Math.PI*83;
+var uDefuse=Number(localStorage.getItem('cc_udef')||0),uStreak=1,uWonCat=null;
+function upDefUI(){var el=document.getElementById('uDefCnt');if(el)el.innerText=uDefuse;localStorage.setItem('cc_udef',uDefuse)}
 (function(){
   var wr=document.getElementById('wRing'),ticks='';
-  for(var i=0;i<72;i++){var a=i*5,maj=(i%6===0),r1=maj?69:74,r2=83,rad=(a-90)*Math.PI/180,x1=100+r1*Math.cos(rad),y1=100+r1*Math.sin(rad),x2=100+r2*Math.cos(rad),y2=100+r2*Math.sin(rad);ticks+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(maj?'#7dd3fc':'rgba(125,211,252,0.45)')+'" stroke-width="'+(maj?'1.8':'1')+'"/>'}
-  wr.innerHTML='<svg id="uSvg" viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><defs><filter id="nglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="cbg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0a1226"/></radialGradient></defs><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.5"/><circle cx="100" cy="100" r="83" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="4"/><circle id="uArc" cx="100" cy="100" r="83" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 '+W_CIRC.toFixed(1)+'" transform="rotate(-90 100 100)" filter="url(#nglow)"/>'+ticks+'<circle cx="100" cy="100" r="64" fill="url(#cbg)" stroke="rgba(125,211,252,0.35)" stroke-width="1.5"/></svg><div class="wptr" id="wPtr"><div id="uPtrTri" style="position:absolute;top:2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid #f97316;filter:drop-shadow(0 0 6px #f97316)"></div></div><div id="uChance" style="position:relative;z-index:3;font-size:28px;font-weight:900;color:#38bdf8;text-shadow:0 0 14px rgba(56,189,248,0.75)">0%</div>';
+  wr.style.marginTop='28px';
+  for(var i=0;i<72;i++){var a=i*5,maj=(i%6===0),r1=maj?69:74,r2=83,rad=(a-90)*Math.PI/180,x1=100+r1*Math.cos(rad),y1=100+r1*Math.sin(rad),x2=100+r2*Math.cos(rad),y2=100+r2*Math.sin(rad);ticks+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(maj?'#7dd3fc':'rgba(125,211,252,0.4)')+'" stroke-width="'+(maj?'1.8':'1')+'"/>'}
+  var defLen=(0.12*W_CIRC).toFixed(1);
+  wr.innerHTML='<div style="position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:rgba(10,18,38,0.92);border:1px solid #34d399;border-radius:9px;padding:3px 10px;font-size:11px;font-weight:900;color:#34d399;white-space:nowrap;z-index:6">🛠️ Дефюз-котов: <b id="uDefCnt" style="color:#fde047">'+uDefuse+'</b></div>'
+  +'<svg id="uSvg" viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><defs><filter id="nglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="cbg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0a1226"/></radialGradient></defs>'
+  +'<circle cx="100" cy="100" r="88" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.5"/><circle cx="100" cy="100" r="83" fill="none" stroke="rgba(56,189,248,0.25)" stroke-width="5"/>'
+  +'<circle id="uArc" cx="100" cy="100" r="83" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="0 '+W_CIRC.toFixed(1)+'" transform="rotate(90 100 100)" filter="url(#nglow)"/>'
+  +'<circle id="uDefArc" cx="100" cy="100" r="83" fill="none" stroke="#22c55e" stroke-width="8" stroke-dasharray="'+defLen+' '+W_CIRC.toFixed(1)+'" transform="rotate(68.4 100 100)" style="opacity:0;transition:opacity .25s"/>'
+  +ticks+'<circle cx="100" cy="100" r="64" fill="url(#cbg)" stroke="rgba(125,211,252,0.35)" stroke-width="1.5"/>'
+  +'<text x="100" y="25" text-anchor="middle" fill="#7dd3fc" font-size="8" font-weight="800">100%</text>'
+  +'<text x="27" y="103" text-anchor="start" fill="#7dd3fc" font-size="8" font-weight="800">50%</text>'
+  +'<text x="173" y="103" text-anchor="end" fill="#7dd3fc" font-size="8" font-weight="800">50%</text>'
+  +'<rect id="uDefBadge" x="88" y="168" width="24" height="16" rx="4" fill="#16a34a" stroke="#bbf7d0" stroke-width="1" style="opacity:0"/><text id="uDefTxt" x="100" y="179" text-anchor="middle" fill="#fff" font-size="10" style="opacity:0">🔧</text></svg>'
+  +'<div class="wptr" id="wPtr"><div id="uPtrTri" style="position:absolute;top:2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid #f97316;filter:drop-shadow(0 0 6px #f97316)"></div></div>'
+  +'<div style="position:relative;z-index:3;text-align:center"><div id="uStreakLbl" style="font-size:10px;font-weight:800;color:#7dd3fc">Streak</div><div id="uChance" style="font-size:27px;font-weight:900;color:#34d399;text-shadow:0 0 14px rgba(52,211,153,0.75)">0%</div></div>';
 })();
 function toggleUFast(){if(isSpin)return;uFast=!uFast;var b=document.getElementById('uFastBtn');b.innerText=uFast?'⚡ x2.5':'⚡ x1';b.classList.toggle('act',uFast)}
 function setUDes(v){uCfg.des=v;document.getElementById('ud_v1').classList.toggle('act',v==='v1');document.getElementById('ud_v2').classList.toggle('act',v==='v2')}
@@ -449,7 +464,8 @@ function applyUCfg(){localStorage.setItem('cc_ucfg',JSON.stringify(uCfg));for(va
 function openUSet(){if(isSpin)return;setUDes(uCfg.des);var ar=document.getElementById('uArrRow');ar.innerHTML='';arrCols.forEach(function(col,i){ar.innerHTML+='<button type="button" onclick="setUArr('+i+')" style="flex:1;padding:6px;background:#0a1226;border:2px solid '+(uCfg.arr===i?'#fde047':'#1e3a8a')+';border-radius:8px;color:'+col+';font-size:15px">▼</button>'});for(var i=0;i<3;i++){document.getElementById('um'+i).value=uCfg.m[i];document.getElementById('up'+i).value=uCfg.p[i]}document.getElementById('uSetModal').style.display='flex'}
 function saveUCfg(){uCfg.m=[parseFloat(document.getElementById('um0').value)||2,parseFloat(document.getElementById('um1').value)||5,parseFloat(document.getElementById('um2').value)||10];uCfg.p=[Math.min(80,Math.max(1,parseInt(document.getElementById('up0').value)||5)),Math.min(80,Math.max(1,parseInt(document.getElementById('up1').value)||30)),Math.min(80,Math.max(1,parseInt(document.getElementById('up2').value)||75))];applyUCfg();document.getElementById('uSetModal').style.display='none'}
 function getMySum(){var s=0;for(var i=0;i<uMy.length;i++)if(inv[uMy[i]]!==undefined)s+=(catsPool[inv[uMy[i]]]||catsPool[0]).p;return s}
-function drawUpg(){if(isSpin)return;uMy=[];uTar=null;uAdd=0;document.getElementById('uAddInp').value='';document.getElementById('uRes').innerText='';var pt=document.getElementById('wPtr');pt.style.transition='none';pt.style.transform='rotate(0deg)';applyUCfg();upUpgUI()}
+function showDefZone(on){var op=on?'1':'0';['uDefArc','uDefBadge','uDefTxt'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.opacity=op})}
+function drawUpg(){if(isSpin)return;uMy=[];uTar=null;uAdd=0;uStreak=1;uWonCat=null;showDefZone(false);upDefUI();document.getElementById('uAddInp').value='';document.getElementById('uRes').innerText='';var pt=document.getElementById('wPtr');pt.style.transition='none';pt.style.transform='rotate(0deg)';applyUCfg();upUpgUI()}
 function openPick(side){if(isSpin)return;var pm=document.getElementById('pickModal'),pg=document.getElementById('pickGrid'),pt=document.getElementById('pickTitle');pg.innerHTML='';if(side===1){pt.innerText='ТВОИ КОТЫ (выбери 1 или несколько)';if(!inv.length)pg.innerHTML='<div style="grid-column:1/-1;color:#7dd3fc;font-size:12px;padding:15px">Нет котов</div>';inv.forEach(function(cid,idx){var cat=catsPool[cid]||catsPool[0],d=document.createElement('div');d.className='ci'+(uMy.indexOf(idx)!==-1?' sel':'')+(cat.p>=10000?' rare-anim':'');d.style.borderBottomColor=cat.c;d.innerHTML=catCardHtml(cat);d.onclick=function(){var p=uMy.indexOf(idx);if(p!==-1)uMy.splice(p,1);else uMy.push(idx);d.classList.toggle('sel');upUpgUI()};pg.appendChild(d)})}else{pt.innerText='ВЫБЕРИ ЦЕЛЬ АПГРЕЙДА';var bv=getMySum()+uAdd,sr=document.createElement('input');sr.placeholder='🔍 Поиск кота по имени...';sr.style.cssText='grid-column:1/-1;background:#0a1226;border:1px solid var(--ac);color:#fff;padding:7px;border-radius:8px;font-size:12px;margin-bottom:4px';pg.appendChild(sr);function renT(q){while(pg.children.length>1)pg.removeChild(pg.lastChild);catsPool.slice(1).forEach(function(cat){if(q&&cat.n.toLowerCase().indexOf(q)===-1)return;var chT='';if(bv>0&&cat.p>bv){var pc=Math.min(80,Math.max(0.1,Math.round((bv/cat.p)*1000)/10));chT='<div style="font-size:9px;font-weight:900;color:#34d399">Шанс: '+pc+'%</div>'}else if(bv>=cat.p)chT='<div style="font-size:8px;color:#94a3b8">Дешевле ставки</div>';var d=document.createElement('div');d.className='ci'+(uTar&&uTar.id===cat.id?' sel':'')+(cat.p>=10000?' rare-anim':'');d.style.borderBottomColor=cat.c;d.innerHTML=catCardHtml(cat,chT);d.onclick=function(){uTar=cat;pm.style.display='none';upUpgUI()};pg.appendChild(d)})}sr.oninput=function(){renT((sr.value||'').trim().toLowerCase())};renT('')}pm.style.display='flex'}
 function findNearCat(t){var b=catsPool[1];for(var i=1;i<catsPool.length;i++)if(Math.abs(catsPool[i].p-t)<Math.abs(b.p-t))b=catsPool[i];return b}
 function setMult(m){if(isSpin)return;var bv=getMySum()+uAdd;if(bv>0){uTar=findNearCat(bv*m);upUpgUI()}}
@@ -457,8 +473,54 @@ function setPct(pct){if(isSpin)return;var mp=getMySum();if(!uTar){var bv=mp+uAdd
 function setUpgCoins(){if(isSpin)return;var v=Math.max(0,Math.min(Math.floor(coins),Number(document.getElementById('uAddInp').value)||0));uAdd=v;upUpgUI()}
 function maxUpgCoins(){if(isSpin)return;uAdd=Math.floor(coins);document.getElementById('uAddInp').value=uAdd;upUpgUI()}
 function clearUpgCoins(){if(isSpin)return;uAdd=0;document.getElementById('uAddInp').value='';upUpgUI()}
-function upUpgUI(){var r1=document.getElementById('uRect1'),r2=document.getElementById('uRect2'),b=document.getElementById('uBtn'),ch=document.getElementById('uChance'),arc=document.getElementById('uArc'),db=document.getElementById('uDetailBar');if(uMy.length>0){r1.classList.add('filled');var f=catsPool[inv[uMy[0]]]||catsPool[0];r1.innerHTML=drawCatSvg(f)+'<div style="font-weight:800;color:'+f.c+';font-size:10px">'+(uMy.length>1?(uMy.length+' котов'):f.n)+'</div><b>💎 '+fmt(getMySum())+'</b>'}else{r1.classList.remove('filled');r1.innerHTML='+ Твои коты'}if(uTar){r2.classList.add('filled');r2.innerHTML=drawCatSvg(uTar)+'<div style="font-weight:800;color:'+uTar.c+';font-size:10px">'+uTar.n+'</div><b>💎 '+fmt(uTar.p)+'</b>'}else{r2.classList.remove('filled');r2.innerHTML='+ Цель'}var bv=getMySum()+uAdd;if(db)db.innerHTML='<span>Ставка: <b style="color:#fde047">💎 '+fmt(bv)+'</b></span><span>Цель: <b style="color:#34d399">'+(uTar?(uTar.n+' (💎 '+fmt(uTar.p)+')'):'Не выбрана')+'</b></span>';if(uTar&&bv>0&&uTar.p>bv){var p=Math.min(80,Math.max(0.1,Math.round((bv/uTar.p)*1000)/10));ch.innerText=p+'%';if(arc)arc.setAttribute('stroke-dasharray',((p/100)*W_CIRC).toFixed(1)+' '+W_CIRC.toFixed(1));b.disabled=false;b.dataset.ch=p}else{ch.innerText='0%';if(arc)arc.setAttribute('stroke-dasharray','0 '+W_CIRC.toFixed(1));b.disabled=true}}
-function doUpg(){if(isSpin)return;var ch=Number(document.getElementById('uBtn').dataset.ch);if(!ch||coins<uAdd)return;isSpin=true;coins-=uAdd;uAdd=0;document.getElementById('uAddInp').value='';addQProg('upg',1);save();show();document.getElementById('uBtn').disabled=true;var r=document.getElementById('uRes');r.style.color='#bae6fd';r.innerText='...';var need=Math.max(1,Math.ceil(100/ch)),eff=(uFail+1>=need)?100:ch,win=(Math.random()*100)<eff;if(win)uFail=0;else uFail+=1;var wd=ch*3.6,sa=win?(Math.random()*Math.max(1,wd-2))+1:wd+2+(Math.random()*Math.max(2,360-wd-4)),pt=document.getElementById('wPtr'),dur=uFast?2.2:5.5,rot=uFast?1080:2160;pt.style.transition='none';pt.style.transform='rotate(0deg)';pt.offsetHeight;pt.style.transition='transform '+dur+'s cubic-bezier(0.08,0.92,0.18,1)';pt.style.transform='rotate('+(rot+sa)+'deg)';setTimeout(function(){isSpin=false;if(uMy.length>0)uMy.slice().sort(function(a,b){return b-a}).forEach(function(idx){inv.splice(idx,1)});if(win){inv.unshift(uTar.id);sfx('win');save();r.style.color='#34d399';r.innerText='✅ '+uTar.n+'!'}else{sfx('lose');save();r.style.color='#ef4444';r.innerText='❌ Fail'}var st=r.innerText,sc=r.style.color;drawUpg();r.innerText=st;r.style.color=sc},dur*1000+100)}
+function setSymArc(pct){var arc=document.getElementById('uArc');if(!arc)return;var len=(pct/100)*W_CIRC;arc.setAttribute('stroke-dasharray',len.toFixed(1)+' '+W_CIRC.toFixed(1));arc.setAttribute('transform','rotate('+(90-(pct*1.8)).toFixed(1)+' 100 100)')}
+function upUpgUI(){var r1=document.getElementById('uRect1'),r2=document.getElementById('uRect2'),b=document.getElementById('uBtn'),ch=document.getElementById('uChance'),sl=document.getElementById('uStreakLbl'),db=document.getElementById('uDetailBar');if(uMy.length>0){r1.classList.add('filled');var f=catsPool[inv[uMy[0]]]||catsPool[0];r1.innerHTML=drawCatSvg(f)+'<div style="font-weight:800;color:'+f.c+';font-size:10px">'+(uMy.length>1?(uMy.length+' котов'):f.n)+'</div><b>💎 '+fmt(getMySum())+'</b>'}else{r1.classList.remove('filled');r1.innerHTML='+ Твои коты'}if(uTar){r2.classList.add('filled');r2.innerHTML=drawCatSvg(uTar)+'<div style="font-weight:800;color:'+uTar.c+';font-size:10px">'+uTar.n+'</div><b>💎 '+fmt(uTar.p)+'</b>'}else{r2.classList.remove('filled');r2.innerHTML='+ Цель'}var bv=getMySum()+uAdd;if(db)db.innerHTML='<span>Ставка: <b style="color:#fde047">💎 '+fmt(bv)+'</b></span><span>Цель: <b style="color:#34d399">'+(uTar?(uTar.n+' (💎 '+fmt(uTar.p)+')'):'Не выбрана')+'</b></span>';if(sl)sl.innerText=uStreak>1?('Streak '+uStreak+'x'):'Шанс';if(uTar&&bv>0&&uTar.p>bv){var p=Math.min(80,Math.max(0.1,Math.round((bv/uTar.p)*1000)/10));ch.innerText=uStreak>1?(uStreak+'x'):(p+'%');setSymArc(p);b.disabled=false;b.dataset.ch=p}else{ch.innerText='0%';setSymArc(0);b.disabled=true}}
+function doUpg(){if(isSpin)return;var ch=Number(document.getElementById('uBtn').dataset.ch);if(!ch||coins<uAdd)return;isSpin=true;coins-=uAdd;uAdd=0;uStreak=1;uWonCat=null;document.getElementById('uAddInp').value='';addQProg('upg',1);save();show();document.getElementById('uBtn').disabled=true;if(uMy.length>0){uMy.slice().sort(function(a,b){return b-a}).forEach(function(idx){inv.splice(idx,1)});uMy=[];save()}runStreakSpin(ch)}
+function runStreakSpin(ch){
+  showDefZone(true);
+  var r=document.getElementById('uRes'),pt=document.getElementById('wPtr'),dur=uFast?1.9:3.8,rot=uFast?1080:1800;
+  r.style.color='#bae6fd';r.innerText=uStreak>1?('🔥 Серия '+uStreak+'x! Крутим дальше...'):'🎯 Крутим...';
+  var half=(ch*3.6)/2,winMin=180-half,winMax=180+half,defMin=158,defMax=202;
+  var roll=Math.random()*100,sa=0,resType='lose';
+  if(roll<14){resType='def';sa=defMin+1+Math.random()*(defMax-defMin-2)}
+  else if(roll<(14+ch)){resType='win';sa=winMin+1+Math.random()*(winMax-winMin-2)}
+  else{resType='lose';var leftSide=Math.random()<0.5;sa=leftSide?(5+Math.random()*Math.max(5,winMin-10)):(winMax+5+Math.random()*Math.max(5,355-winMax))}
+  pt.style.transition='none';pt.style.transform='rotate(0deg)';pt.offsetHeight;
+  pt.style.transition='transform '+dur+'s cubic-bezier(0.08,0.92,0.18,1)';pt.style.transform='rotate('+(rot+sa)+'deg)';
+  setTimeout(function(){
+    if(resType==='def'){
+      uDefuse+=1;upDefUI();uWonCat=uTar;uStreak*=2;
+      var nxt=findNearCat(uTar.p*2);
+      sfx('win');r.style.color='#34d399';r.innerText='🛠️ +1 Дефюз-кот и x2! ('+uWonCat.n+')';
+      if(nxt&&nxt.id!==uTar.id&&uTar.p<100000000){uTar=nxt;upUpgUI();setTimeout(function(){runStreakSpin(50)},950)}
+      else{finishStreak()}
+    }else if(resType==='win'){
+      uWonCat=uTar;uStreak*=2;
+      var nxt2=findNearCat(uTar.p*2);
+      sfx('win');r.style.color='#fde047';r.innerText='🔥 ЗАЛЁТ '+uStreak+'x! ('+uWonCat.n+')';
+      if(nxt2&&nxt2.id!==uTar.id&&uTar.p<100000000){uTar=nxt2;upUpgUI();setTimeout(function(){runStreakSpin(50)},950)}
+      else{finishStreak()}
+    }else{
+      if(uDefuse>0){
+        uDefuse-=1;upDefUI();sfx('hop');
+        r.style.color='#34d399';r.innerText='🛡️ ДЕФЮЗ-КОТ СПАС СЕРИЮ! (-1 🛠️)';
+        setTimeout(function(){runStreakSpin(uStreak>1?50:ch)},1000);
+      }else{
+        finishStreak();
+      }
+    }
+  },dur*1000+100);
+}
+function finishStreak(){
+  isSpin=false;showDefZone(false);var r=document.getElementById('uRes');
+  if(uWonCat){
+    inv.unshift(uWonCat.id);sfx('win');save();
+    r.style.color='#34d399';r.innerText='🏆 Итог серии: '+uWonCat.n+' (💎 '+fmt(uWonCat.p)+')!';
+  }else{
+    sfx('lose');save();r.style.color='#ef4444';r.innerText='❌ Fail';
+  }
+  var st=r.innerText,sc=r.style.color;drawUpg();r.innerText=st;r.style.color=sc;
+}
 var curGame=1,mCnt=3,mAct=false,mBet=0,mGridArr=[],mOpen=[],mSteps=0,mCurMult=1,mRewardCat=null,rDiff=1,rAct=false,rBet=0,rStep=0,rMult=1,rDead=false;
 function swGame(n){if(isSpin||crRun)return;curGame=n;[1,2,3,4].forEach(function(x){document.getElementById('gPane'+x).style.display=x===n?'block':'none';document.getElementById('gTab'+x).classList.toggle('act',x===n)});if(n===1)drawUpg();if(n===2)drawMGrid();if(n===3)drawRoad();if(n===4)drawCrash()}
 function betMod(id,k){var el=document.getElementById(id),v=Number(el.value)||10;v=k===9?Math.floor(coins):Math.max(1,Math.floor(v*k));el.value=Math.min(Math.floor(coins),v)}
