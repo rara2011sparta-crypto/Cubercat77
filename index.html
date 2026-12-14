@@ -122,7 +122,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <div class="boss-box">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px">
         <b id="bossName" style="color:#fca5a5">🥊 Мега-Огурец (Ур.1)</b>
-        <span style="color:#fde047;font-weight:900">Награда: 💎 <span id="bossRew">10.00M</span></span>
+        <span style="color:#fde047;font-weight:900">Награда: 💎 <span id="bossRew">2.5K</span></span>
       </div>
       <div class="hp-track"><div class="hp-fill" id="bossHpFill"></div></div>
       <div style="display:flex;justify-content:space-between;font-size:9px;color:#fecaca;margin-top:3px"><span>HP: <b id="bossHpTxt">500/500</b></span><span id="furyTxt" style="color:#fb923c;font-weight:900">🔥 Ярость: 0%</span></div>
@@ -467,7 +467,7 @@ var shopData=[
 var curCaseCat='all',furyPct=0,furyActive=false,furyTimer=null;
 var bossList=['🥒 Мега-Огурец','🤖 Кибер-Страж','👹 Тёмный Venom','🐉 Ледяной Дракон','🌌 Пожиратель Звёзд'];
 function getBossMaxHp(){return Math.floor(500*Math.pow(2.4,bossLvl-1))}
-function getBossRew(){return Math.floor(10000000*Math.pow(1.5,bossLvl-1))}
+function getBossRew(){return Math.floor(2500*Math.pow(2.4,bossLvl-1))}
 function addBpXp(v){bpXp+=v;upBpBar()}
 function upBpBar(){
   var lvl=Math.min(30,Math.floor(bpXp/100)+1),cur=bpXp%100;
@@ -496,8 +496,8 @@ function claimBp(lvl){
 function spawnMeteor(){
   var m=document.createElement('div');m.className='meteor';m.innerText='🛸';
   m.onclick=function(){
-    m.remove();var bonus=Math.max(50000,Math.floor(coins*0.05)+25000);
-    coins+=bonus;en=men;addBpXp(25);sfx('win');save();show();
+    m.remove();var bonus=Math.min(25000,Math.max(500,Math.floor(coins*0.01)+500));
+    coins+=bonus;en=men;addBpXp(15);sfx('win');save();show();
     alert('🛸 ЗОЛОТОЙ МЕТЕОРИТ ПОЙМАН!\n💎 +'+fmt(bonus)+' монет + полная энергия!');
   };
   document.body.appendChild(m);setTimeout(function(){if(m.parentNode)m.remove()},4300);
@@ -829,23 +829,6 @@ var tracks=[
   {n:'🎶 Carol of the Bells (Full)',spd:200,w:'sine',m:[659.25,587.33,659.25,523.25,659.25,587.33,659.25,523.25,659.25,587.33,659.25,523.25,659.25,587.33,659.25,523.25,783.99,739.99,783.99,659.25,783.99,739.99,783.99,659.25,783.99,739.99,783.99,659.25,783.99,739.99,783.99,659.25,987.77,987.77,987.77,880.00,783.99,880.00,880.00,880.00,783.99,739.99,783.99,783.99,783.99,739.99,659.25,739.99,659.25,739.99,622.25,659.25,493.88,554.37,622.25,659.25,739.99,783.99,880.00,987.77,880.00,783.99,739.99,659.25,587.33,659.25,523.25,0],b:[164.81,146.83,130.81,123.47,164.81,146.83,130.81,123.47]},
   {n:'🎅 We Wish You a Merry Xmas',spd:265,w:'triangle',m:[392.00,523.25,523.25,587.33,523.25,493.88,440.00,440.00,440.00,587.33,587.33,659.25,587.33,523.25,493.88,392.00,392.00,659.25,659.25,698.46,659.25,587.33,523.25,440.00,392.00,392.00,440.00,587.33,493.88,523.25,0,0,392.00,523.25,523.25,523.25,493.88,0,493.88,523.25,493.88,440.00,392.00,0,587.33,659.25,587.33,523.25,783.99,392.00,392.00,392.00,440.00,587.33,493.88,523.25,0,0],b:[130.81,174.61,146.83,196.00,130.81,174.61,146.83,196.00]},
   {n:'❄️ Let It Snow (Full)',spd:310,w:'sine',m:[392.00,392.00,659.25,659.25,587.33,523.25,493.88,440.00,392.00,0,392.00,587.33,523.25,587.33,523.25,493.88,392.00,0,440.00,440.00,698.46,698.46,659.25,587.33,523.25,493.88,0,783.99,698.46,659.25,587.33,523.25,493.88,440.00,392.00,0,587.33,493.88,523.25,587.33,493.88,523.25,587.33,392.00,0,659.25,523.25,587.33,659.25,523.25,587.33,659.25,440.00,0,392.00,392.00,659.25,659.25,587.33,523.25,493.88,440.00,392.00,783.99,698.46,659.25,587.33,523.25,0,0],b:[130.81,164.81,146.83,196.00,130.81,164.81,146.83,196.00]},
-  {n:'🎆 Happy New Year (ABBA)',spd:330,w:'sine',m:[440.00,523.25,659.25,523.25,440.00,493.88,587.33,493.88,392.00,493.88,587.33,493.88,523.25,659.25,880.00,0,440.00,523.25,659.25,523.25,440.00,493.88,587.33,493.88,392.00,493.88,587.33,493.88,440.00,0,0,659.25,698.46,659.25,587.33,523.25,493.88,523.25,587.33,659.25,0,587.33,659.25,587.33,523.25,493.88,440.00,493.88,523.25,587.33,0,523.25,587.33,523.25,493.88,440.00,415.30,440.00,493.88,440.00,0,0],b:[110.00,123.47,98.00,130.81,110.00,123.47,98.00,110.00]},
-  {n:'⛄ Frosty the Snowman',spd:260,w:'triangle',m:[392.00,329.63,349.23,392.00,523.25,493.88,523.25,587.33,523.25,493.88,440.00,392.00,0,493.88,523.25,587.33,523.25,493.88,440.00,392.00,440.00,392.00,329.63,392.00,440.00,392.00,349.23,329.63,293.66,261.63,0,0,349.23,440.00,523.25,523.25,493.88,440.00,392.00,329.63,349.23,440.00,392.00,349.23,329.63,293.66,392.00,0,392.00,329.63,349.23,392.00,523.25,493.88,523.25,587.33,523.25,493.88,440.00,392.00,523.25,0,0],b:[130.81,174.61,130.81,196.00,174.61,130.81,146.83,196.00]},
-  {n:'🦌 Rudolph Red-Nosed Reindeer',spd:250,w:'sine',m:[392.00,440.00,392.00,329.63,523.25,440.00,392.00,0,392.00,440.00,392.00,440.00,392.00,523.25,493.88,0,349.23,392.00,349.23,293.66,493.88,440.00,392.00,0,392.00,440.00,392.00,440.00,392.00,440.00,329.63,0,440.00,440.00,523.25,440.00,392.00,329.63,392.00,0,349.23,440.00,392.00,349.23,329.63,0,293.66,329.63,392.00,440.00,493.88,493.88,493.88,0,523.25,523.25,493.88,440.00,392.00,349.23,293.66,0,0],b:[130.81,130.81,196.00,196.00,174.61,130.81,146.83,196.00]},
-  {n:'🌟 Silent Night (Full)',spd:410,w:'sine',m:[392.00,440.00,392.00,329.63,0,392.00,440.00,392.00,329.63,0,587.33,587.33,493.88,0,523.25,523.25,392.00,0,440.00,440.00,523.25,493.88,440.00,392.00,440.00,392.00,329.63,0,440.00,440.00,523.25,493.88,440.00,392.00,440.00,392.00,329.63,0,587.33,587.33,698.46,587.33,493.88,523.25,0,659.25,0,523.25,392.00,329.63,392.00,349.23,293.66,261.63,0,0],b:[130.81,130.81,196.00,130.81,174.61,130.81,196.00,130.81]},
-  {n:'🔥 Winter Phonk 2027 (Extended)',spd:195,w:'sawtooth',m:[130.81,155.56,196.00,155.56,130.81,155.56,207.65,196.00,130.81,155.56,196.00,233.08,196.00,155.56,146.83,130.81,261.63,311.13,392.00,311.13,261.63,311.13,415.30,392.00,261.63,311.13,392.00,466.16,392.00,311.13,293.66,261.63,196.00,233.08,261.63,233.08,196.00,174.61,155.56,146.83,130.81,155.56,196.00,233.08,261.63,233.08,196.00,155.56,130.81,0,130.81,196.00,207.65,196.00,155.56,146.83,130.81,155.56,196.00,233.08,261.63,293.66,311.13,392.00],b:[65.41,65.41,51.91,58.27,65.41,65.41,51.91,58.27]}
-];
-var curTr=0,mVol=0.035,stepIdx=0,locAudio=null,isLocal=false,plLoop=null;
-function startMusicLoop(){if(plLoop)clearInterval(plLoop);var tr=tracks[curTr];plLoop=setInterval(function(){if(!mPlay||isLocal||!actx||actx.state!=='running')return;var n=tr.m[stepIdx%tr.m.length];if(n>0)mtone(n,tr.w,tr.spd/850,mVol);if(stepIdx%4===0)mtone(tr.b[Math.floor(stepIdx/4)%tr.b.length],'sine',(tr.spd*3.5)/1000,mVol*1.5);stepIdx++},tr.spd)}
-function openPl(){renderPlaylist();document.getElementById('plModal').style.display='flex'}
-function selectTrack(idx){isLocal=false;if(locAudio){locAudio.pause();locAudio=null}curTr=idx;stepIdx=0;mPlay=true;localStorage.setItem('cc_mus','1');initA();startMusicLoop();renderPlaylist();upSetUI()}
-function plToggle(){toggleMus()}
-function plNext(){selectTrack((curTr+1)%tracks.length)}
-function plPrev(){selectTrack((curTr-1+tracks.length)%tracks.length)}
-function setPlVol(v){mVol=(Number(v)/100)*0.07;if(locAudio)locAudio.volume=Number(v)/100}
-function loadLocalTrack(inp){if(!inp.files||!inp.files[0])return;var f=inp.files[0];if(locAudio)locAudio.pause();locAudio=new Audio(URL.createObjectURL(f));locAudio.loop=true;locAudio.volume=0.5;locAudio.play();isLocal=true;mPlay=true;localStorage.setItem('cc_mus','1');document.getElementById('plCurName').innerText='🎧 '+f.name;renderPlaylist();upSetUI()}
-function renderPlaylist(){var pb=document.getElementById('plPlayBtn');if(pb)pb.innerText=mPlay?'⏸ ПАУЗА':'▶️ ИГРАТЬ';if(!isLocal)document.getElementById('plCurName').innerText=tracks[curTr].n;var l=document.getElementById('plList');if(!l)return;l.innerHTML='';tracks.forEach(function(t,i){var act=(!isLocal&&curTr===i);l.innerHTML+='<div class="qc" style="margin:0;padding:7px 10px;cursor:pointer;'+(act?'border-color:#34d399;background:rgba(16,185,129,0.2)':'')+'" onclick="selectTrack('+i+')"><b style="font-size:12px">'+t.n+'</b><span style="font-size:11px;color:'+(act?'#34d399':'#7dd3fc')+'">'+(act?'▶ Играет':'Включить')+'</span></div>'})}
-startMusicLoop();
 var FB="https://"+["cybercat77","95289","default","rtdb"].join("-")+"."+"https://firebaseio.com",curProf=null,topCache={};
 function getTgUser(){try{if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)return tg.initDataUnsafe.user}catch(e){}return null}
 var tgU=getTgUser();
